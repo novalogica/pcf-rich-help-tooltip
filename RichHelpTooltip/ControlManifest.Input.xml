@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control
+    namespace="novalogica"
+    constructor="RichHelpTooltip"
+    version="0.0.42"
+    display-name-key="RichHelpTooltip_Name"
+    description-key="RichHelpTooltip_Desc"
+    control-type="virtual">
+
+    <!--
+      The text or number column being documented. The control renders this column's editor
+      and writes the value back to it; the help icon sits after the editor, and
+      the form keeps drawing its own label.
+    -->
+    <property
+      name="hostColumn"
+      display-name-key="hostColumn_Name"
+      description-key="hostColumn_Desc"
+      of-type-group="helpHostTypes"
+      usage="bound"
+      required="true" />
+
+    <!-- Configured in the form designer with "Bind to static value". -->
+    <property
+      name="htmlContent"
+      display-name-key="htmlContent_Name"
+      description-key="htmlContent_Desc"
+      of-type="Multiple"
+      usage="input"
+      required="false" />
+
+    <property
+      name="helpTitle"
+      display-name-key="helpTitle_Name"
+      description-key="helpTitle_Desc"
+      of-type="SingleLine.Text"
+      usage="input"
+      required="false" />
+
+    <property
+      name="icon"
+      display-name-key="icon_Name"
+      description-key="icon_Desc"
+      of-type="Enum"
+      usage="input"
+      required="false">
+      <value name="info" display-name-key="icon_Info_Name" description-key="icon_Info_Desc" default="true">info</value>
+      <value name="question" display-name-key="icon_Question_Name" description-key="icon_Question_Desc">question</value>
+      <value name="lightbulb" display-name-key="icon_Lightbulb_Name" description-key="icon_Lightbulb_Desc">lightbulb</value>
+      <value name="warning" display-name-key="icon_Warning_Name" description-key="icon_Warning_Desc">warning</value>
+      <value name="book" display-name-key="icon_Book_Name" description-key="icon_Book_Desc">book</value>
+    </property>
+
+    <property
+      name="iconClickAction"
+      display-name-key="iconClickAction_Name"
+      description-key="iconClickAction_Desc"
+      of-type="Enum"
+      usage="input"
+      required="false">
+      <value name="popover" display-name-key="iconClickAction_Popover_Name" description-key="iconClickAction_Popover_Desc" default="true">popover</value>
+      <value name="url" display-name-key="iconClickAction_Url_Name" description-key="iconClickAction_Url_Desc">url</value>
+    </property>
+
+    <property
+      name="openOn"
+      display-name-key="openOn_Name"
+      description-key="openOn_Desc"
+      of-type="Enum"
+      usage="input"
+      required="false">
+      <value name="click" display-name-key="openOn_Click_Name" description-key="openOn_Click_Desc" default="true">click</value>
+      <value name="hover" display-name-key="openOn_Hover_Name" description-key="openOn_Hover_Desc">hover</value>
+    </property>
+
+    <property
+      name="learnMoreUrl"
+      display-name-key="learnMoreUrl_Name"
+      description-key="learnMoreUrl_Desc"
+      of-type="SingleLine.Text"
+      usage="input"
+      required="false" />
+
+    <property
+      name="learnMoreLabel"
+      display-name-key="learnMoreLabel_Name"
+      description-key="learnMoreLabel_Desc"
+      of-type="SingleLine.Text"
+      usage="input"
+      required="false" />
+
+    <property
+      name="maxWidth"
+      display-name-key="maxWidth_Name"
+      description-key="maxWidth_Desc"
+      of-type="Whole.None"
+      usage="input"
+      required="false"
+      default-value="360" />
+
+    <property
+      name="accessibleLabel"
+      display-name-key="accessibleLabel_Name"
+      description-key="accessibleLabel_Desc"
+      of-type="SingleLine.Text"
+      usage="input"
+      required="false" />
+
+    <property
+      name="fieldLayout"
+      display-name-key="fieldLayout_Name"
+      description-key="fieldLayout_Desc"
+      of-type="Enum"
+      usage="input"
+      required="false">
+      <value name="auto" display-name-key="fieldLayout_Auto_Name" description-key="fieldLayout_Auto_Desc" default="true">auto</value>
+      <value name="singleline" display-name-key="fieldLayout_Single_Name" description-key="fieldLayout_Single_Desc">singleline</value>
+      <value name="multiline" display-name-key="fieldLayout_Multi_Name" description-key="fieldLayout_Multi_Desc">multiline</value>
+    </property>
+
+    <property
+      name="fieldRows"
+      display-name-key="fieldRows_Name"
+      description-key="fieldRows_Desc"
+      of-type="Whole.None"
+      usage="input"
+      required="false"
+      default-value="4" />
+
+    <!-- Multi-line only: grow with the text like a native field, Rows is the minimum. -->
+    <property
+      name="autoGrow"
+      display-name-key="autoGrow_Name"
+      description-key="autoGrow_Desc"
+      of-type="Enum"
+      usage="input"
+      required="false">
+      <value name="no" display-name-key="autoGrow_No_Name" description-key="autoGrow_No_Desc" default="true">no</value>
+      <value name="yes" display-name-key="autoGrow_Yes_Name" description-key="autoGrow_Yes_Desc">yes</value>
+    </property>
+
+    <property
+      name="fieldPlaceholder"
+      display-name-key="fieldPlaceholder_Name"
+      description-key="fieldPlaceholder_Desc"
+      of-type="SingleLine.Text"
+      usage="input"
+      required="false" />
+
+    <!--
+      Currency columns only: bind to the table's Currency (transactioncurrencyid)
+      so the symbol follows the currency picked on the form, before saving too.
+      Unbound, the saved record's currency is used.
+    -->
+    <property
+      name="transactionCurrency"
+      display-name-key="transactionCurrency_Name"
+      description-key="transactionCurrency_Desc"
+      of-type="Lookup.Simple"
+      usage="input"
+      required="false" />
+
+    <type-group name="helpHostTypes">
+      <type>SingleLine.Text</type>
+      <type>SingleLine.TextArea</type>
+      <type>SingleLine.Email</type>
+      <type>SingleLine.Phone</type>
+      <type>SingleLine.URL</type>
+      <type>SingleLine.Ticker</type>
+      <type>Multiple</type>
+      <type>Whole.None</type>
+      <type>Decimal</type>
+      <type>FP</type>
+      <type>Currency</type>
+    </type-group>
+
+    <!--
+      WebAPI: the record's transaction currency, so money columns show its symbol.
+      Utility: getEntityMetadata, the fallback for telling number kinds apart.
+    -->
+    <feature-usage>
+      <uses-feature name="WebAPI" required="true" />
+      <uses-feature name="Utility" required="true" />
+    </feature-usage>
+
+    <resources>
+      <code path="index.ts" order="1" />
+      <css path="styles.css" order="1" />
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
+      <!-- Bump with every change to the strings: the host caches them by this version. -->
+      <resx path="strings/RichHelpTooltip.1033.resx" version="1.0.7" />
+    </resources>
+  </control>
+</manifest>

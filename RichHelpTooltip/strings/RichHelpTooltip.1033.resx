@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="RichHelpTooltip_Name" xml:space="preserve">
+    <value>Rich help tooltip</value>
+  </data>
+  <data name="RichHelpTooltip_Desc" xml:space="preserve">
+    <value>Renders a text or number column's editor with a help icon that opens a popover of rich, sanitized HTML.</value>
+  </data>
+
+  <data name="hostColumn_Name" xml:space="preserve">
+    <value>Column</value>
+  </data>
+  <data name="hostColumn_Desc" xml:space="preserve">
+    <value>The text or number column to document. The control renders this column's editor and writes the value back to it.</value>
+  </data>
+
+  <data name="htmlContent_Name" xml:space="preserve">
+    <value>Help content (HTML)</value>
+  </data>
+  <data name="htmlContent_Desc" xml:space="preserve">
+    <value>HTML shown inside the popover. Use Bind to static value to author it directly on the form, with no extra column. Only formatting, link and image markup is kept; scripts and event handlers are removed.</value>
+  </data>
+
+  <data name="helpTitle_Name" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="helpTitle_Desc" xml:space="preserve">
+    <value>Optional heading shown at the top of the popover.</value>
+  </data>
+
+  <data name="icon_Name" xml:space="preserve">
+    <value>Icon</value>
+  </data>
+  <data name="icon_Desc" xml:space="preserve">
+    <value>Icon shown after the editor.</value>
+  </data>
+  <data name="icon_Info_Name" xml:space="preserve">
+    <value>Information</value>
+  </data>
+  <data name="icon_Info_Desc" xml:space="preserve">
+    <value>Information icon (default).</value>
+  </data>
+  <data name="icon_Question_Name" xml:space="preserve">
+    <value>Question</value>
+  </data>
+  <data name="icon_Question_Desc" xml:space="preserve">
+    <value>Question mark icon.</value>
+  </data>
+  <data name="icon_Lightbulb_Name" xml:space="preserve">
+    <value>Lightbulb</value>
+  </data>
+  <data name="icon_Lightbulb_Desc" xml:space="preserve">
+    <value>Lightbulb icon, for tips.</value>
+  </data>
+  <data name="icon_Warning_Name" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="icon_Warning_Desc" xml:space="preserve">
+    <value>Warning icon.</value>
+  </data>
+  <data name="icon_Book_Name" xml:space="preserve">
+    <value>Book</value>
+  </data>
+  <data name="icon_Book_Desc" xml:space="preserve">
+    <value>Book icon, for documentation.</value>
+  </data>
+
+  <data name="iconClickAction_Name" xml:space="preserve">
+    <value>Icon click action</value>
+  </data>
+  <data name="iconClickAction_Desc" xml:space="preserve">
+    <value>What happens when the user activates the icon.</value>
+  </data>
+  <data name="iconClickAction_Popover_Name" xml:space="preserve">
+    <value>Open popover</value>
+  </data>
+  <data name="iconClickAction_Popover_Desc" xml:space="preserve">
+    <value>Open the help popover (default).</value>
+  </data>
+  <data name="iconClickAction_Url_Name" xml:space="preserve">
+    <value>Open Learn more URL</value>
+  </data>
+  <data name="iconClickAction_Url_Desc" xml:space="preserve">
+    <value>Open the Learn more URL directly. A separate button still exposes the help content.</value>
+  </data>
+
+  <data name="openOn_Name" xml:space="preserve">
+    <value>Open on</value>
+  </data>
+  <data name="openOn_Desc" xml:space="preserve">
+    <value>Open the help popover on click, or as soon as the pointer rests on the icon. Keyboard users open it with Enter or Space either way.</value>
+  </data>
+  <data name="openOn_Click_Name" xml:space="preserve">
+    <value>Click</value>
+  </data>
+  <data name="openOn_Click_Desc" xml:space="preserve">
+    <value>The popover opens when the icon is clicked.</value>
+  </data>
+  <data name="openOn_Hover_Name" xml:space="preserve">
+    <value>Hover</value>
+  </data>
+  <data name="openOn_Hover_Desc" xml:space="preserve">
+    <value>The popover opens when the pointer rests on the icon, and closes shortly after it leaves.</value>
+  </data>
+  <data name="learnMoreUrl_Name" xml:space="preserve">
+    <value>Learn more URL</value>
+  </data>
+  <data name="learnMoreUrl_Desc" xml:space="preserve">
+    <value>Optional https:// link shown at the bottom of the popover.</value>
+  </data>
+  <data name="learnMoreLabel_Name" xml:space="preserve">
+    <value>Learn more label</value>
+  </data>
+  <data name="learnMoreLabel_Desc" xml:space="preserve">
+    <value>Text of the Learn more link. Defaults to "Learn more".</value>
+  </data>
+
+  <data name="maxWidth_Name" xml:space="preserve">
+    <value>Maximum width (px)</value>
+  </data>
+  <data name="maxWidth_Desc" xml:space="preserve">
+    <value>Maximum popover width in pixels. Defaults to 360. Narrow screens use the available width instead.</value>
+  </data>
+
+  <data name="accessibleLabel_Name" xml:space="preserve">
+    <value>Accessible name</value>
+  </data>
+  <data name="accessibleLabel_Desc" xml:space="preserve">
+    <value>Accessible name of the help button, read by screen readers. Defaults to "Help: " followed by the field's label, so the help buttons on a form can be told apart.</value>
+  </data>
+
+  <data name="fieldLayout_Name" xml:space="preserve">
+    <value>Editor layout</value>
+  </data>
+  <data name="fieldLayout_Desc" xml:space="preserve">
+    <value>Whether the editor is a single-line input or a multi-line text area.</value>
+  </data>
+  <data name="fieldLayout_Auto_Name" xml:space="preserve">
+    <value>Auto</value>
+  </data>
+  <data name="fieldLayout_Auto_Desc" xml:space="preserve">
+    <value>Single line, unless the column metadata proves it holds more than 4000 characters.</value>
+  </data>
+  <data name="fieldLayout_Single_Name" xml:space="preserve">
+    <value>Single line</value>
+  </data>
+  <data name="fieldLayout_Single_Desc" xml:space="preserve">
+    <value>Always a one-line input.</value>
+  </data>
+  <data name="fieldLayout_Multi_Name" xml:space="preserve">
+    <value>Multiple lines</value>
+  </data>
+  <data name="fieldLayout_Multi_Desc" xml:space="preserve">
+    <value>Always a text area, sized by the Rows property.</value>
+  </data>
+
+  <data name="fieldRows_Name" xml:space="preserve">
+    <value>Rows (multiline)</value>
+  </data>
+  <data name="fieldRows_Desc" xml:space="preserve">
+    <value>Height in rows when the editor is multi-line. Defaults to 4, clamped to 1-20.</value>
+  </data>
+  <data name="autoGrow_Name" xml:space="preserve">
+    <value>Grow with content (multiline)</value>
+  </data>
+  <data name="autoGrow_Desc" xml:space="preserve">
+    <value>Let a multi-line editor grow with its text, like the native field, instead of scrolling inside a fixed height. Rows becomes the minimum height.</value>
+  </data>
+  <data name="autoGrow_No_Name" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="autoGrow_No_Desc" xml:space="preserve">
+    <value>The editor is as tall as Rows and scrolls past that.</value>
+  </data>
+  <data name="autoGrow_Yes_Name" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="autoGrow_Yes_Desc" xml:space="preserve">
+    <value>The editor grows with its text, starting at Rows.</value>
+  </data>
+  <data name="fieldPlaceholder_Name" xml:space="preserve">
+    <value>Placeholder</value>
+  </data>
+  <data name="fieldPlaceholder_Desc" xml:space="preserve">
+    <value>Placeholder shown while the editor is empty. Leave blank to use "---", matching the empty native fields around it.</value>
+  </data>
+  <data name="transactionCurrency_Name" xml:space="preserve">
+    <value>Currency</value>
+  </data>
+  <data name="transactionCurrency_Desc" xml:space="preserve">
+    <value>Currency columns only. Bind to the table's Currency column so the symbol follows the currency chosen on the form, even before saving. Leave unbound to use the saved record's currency.</value>
+  </data>
+  <data name="empty-value-placeholder" xml:space="preserve">
+    <value>---</value>
+  </data>
+
+  <data name="help-button-default-label" xml:space="preserve">
+    <value>Help</value>
+  </data>
+  <data name="help-button-field-label" xml:space="preserve">
+    <value>Help: {0}</value>
+  </data>
+  <data name="learn-more-default-label" xml:space="preserve">
+    <value>Learn more</value>
+  </data>
+  <data name="send-email-label" xml:space="preserve">
+    <value>Send new email to provided address</value>
+  </data>
+  <data name="call-label" xml:space="preserve">
+    <value>Call phone number {0}</value>
+  </data>
+  <data name="open-website-label" xml:space="preserve">
+    <value>Navigate to website</value>
+  </data>
+  <data name="provide-number-placeholder" xml:space="preserve">
+    <value>Provide a number</value>
+  </data>
+  <data name="provide-email-placeholder" xml:space="preserve">
+    <value>Provide an email</value>
+  </data>
+  <data name="provide-phone-placeholder" xml:space="preserve">
+    <value>e.g. (123) 456-7890</value>
+  </data>
+  <data name="provide-url-placeholder" xml:space="preserve">
+    <value>Provide a URL</value>
+  </data>
+  <data name="close-label" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="invalid-number-range" xml:space="preserve">
+    <value>Enter a number between {0} and {1}.</value>
+  </data>
+  <data name="invalid-amount-range" xml:space="preserve">
+    <value>Enter an amount between {0} and {1}.</value>
+  </data>
+  <data name="invalid-number" xml:space="preserve">
+    <value>Enter a number.</value>
+  </data>
+</root>

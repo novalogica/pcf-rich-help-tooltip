@@ -1,0 +1,448 @@
+/*
+ * Everything is scoped under .rht-* class names inside the control container.
+ * No selector reaches outside the code component.
+ */
+
+/* The control occupies the column's control slot and must not add height of its
+   own: a model-driven text field row is ~32px, which is Fluent's default input
+   height. The form keeps drawing the label; only the editor and icon are ours. */
+.rht-provider {
+  background-color: transparent;
+  display: block;
+  width: 100%;
+}
+
+.rht-field-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+}
+
+.rht-field {
+  flex: 1 1 auto;
+  /* Without this a flex item refuses to shrink below its content width. */
+  min-width: 0;
+}
+
+/* Fluent's Input is 32px tall by default, which matches a native field row. */
+.rht-field-multiline {
+  height: auto;
+}
+
+/* Email / phone / URL: the box and a 32px square action joined on its right,
+   measured against the native field (#e6e6e6 square, rounded on the outside
+   only). The extra class beats Fluent's runtime corner radius. */
+.rht-field-with-action {
+  display: flex;
+  width: 100%;
+}
+
+.rht-field-with-action .rht-field-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+/* Read-only: no focus underline, like the native field. The extra class beats
+   Fluent's runtime ::after rule. */
+.rht-field-readonly.fui-Input::after,
+.rht-field-readonly.fui-Textarea::after {
+  display: none;
+}
+
+/* No button: the box keeps its own rounded corners. */
+.rht-field-no-action .rht-field-input {
+  border-top-right-radius: var(--borderRadiusMedium, 4px);
+  border-bottom-right-radius: var(--borderRadiusMedium, 4px);
+}
+
+.rht-field-action {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 0 var(--borderRadiusMedium, 4px) var(--borderRadiusMedium, 4px) 0;
+  background-color: var(--colorNeutralBackground6, #e6e6e6);
+  color: var(--colorNeutralForeground3);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Outline icon at rest; filled and in the brand colour on hover and focus. */
+.rht-field-action .rht-icon-filled {
+  display: none;
+}
+
+a.rht-field-action:not(.rht-field-action-disabled):hover,
+a.rht-field-action:focus-visible {
+  color: var(--colorBrandForeground1);
+}
+
+a.rht-field-action:not(.rht-field-action-disabled):hover .rht-icon-filled,
+a.rht-field-action:focus-visible .rht-icon-filled {
+  display: block;
+}
+
+a.rht-field-action:not(.rht-field-action-disabled):hover .rht-icon-regular,
+a.rht-field-action:focus-visible .rht-icon-regular {
+  display: none;
+}
+
+.rht-field-action:focus-visible {
+  outline: 2px solid var(--colorStrokeFocus2);
+  outline-offset: 1px;
+  border-radius: 4px;
+}
+
+/* An email address that is not valid: the button stays, dimmed and inert,
+   like the native field's. */
+.rht-field-action-disabled {
+  cursor: default;
+  color: var(--colorNeutralForegroundDisabled);
+}
+
+/* A number that is not valid: the native message under the field, in the
+   form's error red with its mark in front. */
+.rht-field-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  margin-top: 4px;
+  color: var(--colorPaletteRedForeground1, #c50f1f);
+  font-size: var(--fontSizeBase200, 12px);
+  line-height: var(--lineHeightBase200, 16px);
+}
+
+.rht-error-icon {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+/* No red border: the native field marks an invalid number only with the
+   message. aria-invalid stays for screen readers; Fluent styles it, and the
+   repeated class outranks its runtime :not(:focus-within) rules. */
+.rht-field.rht-field-invalid.rht-field-invalid.fui-Input:not(:focus-within) {
+  border-color: var(--colorTransparentStroke, transparent);
+}
+
+.rht-root {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
+/* The trigger is a bare button so it adds no height of its own. */
+.rht-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  border-radius: 4px;
+  opacity: 0.75;
+}
+
+.rht-trigger:hover {
+  opacity: 1;
+}
+
+/* Keep the keyboard focus ring clearly visible on the form. */
+.rht-trigger:focus-visible,
+.rht-close:focus-visible,
+.rht-content a:focus-visible,
+.rht-learn-more:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+  border-radius: 4px;
+}
+
+/* A column with a fixed cap, so the content area is the only part that scrolls
+   and the surface never resizes itself while open. The cap is set inline as it
+   opens, from the room there is (see lib/space). The surface is rendered
+   inline in the form, so it needs a z-index above the fields that follow it. */
+.rht-surface {
+  /* --rht-pad-x is the margin on both sides. The right padding is a wider
+     gutter for the close button and the scrollbar, so neither covers content. */
+  --rht-pad-x: 16px;
+  --rht-gutter: 36px;
+  padding: 12px var(--rht-gutter) 12px var(--rht-pad-x);
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Fluent gives inline surfaces z-index 1 through a runtime-inserted class that
+   would win a same-specificity tie, hence the extra class here. */
+.rht-root .rht-surface {
+  z-index: 1000;
+}
+
+/* Fluent's entrance is a 400ms fade and slide whose direction is only known
+   once it has placed the surface, so it drags. Ours is short and starts only
+   when Fluent marks the placement. `translate` adds to the `transform` Fluent
+   positions with instead of replacing it. The doubled class outranks Fluent's
+   [data-popper-placement] animation rules. Fluent also sets
+   `animation-composition: accumulate`, which adds the fade's opacity 0 to the
+   surface's 1, so the fade never shows: `replace` puts it back. */
+.rht-root .rht-surface.rht-surface {
+  animation: none;
+}
+
+.rht-root .rht-surface.rht-surface[data-popper-placement] {
+  animation: rht-surface-in 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation-composition: replace;
+}
+
+.rht-root .rht-surface.rht-surface[data-popper-placement^="top"] {
+  animation-name: rht-surface-in-above;
+}
+
+@keyframes rht-surface-in {
+  from { opacity: 0; translate: 0 -6px; }
+}
+
+@keyframes rht-surface-in-above {
+  from { opacity: 0; translate: 0 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rht-root .rht-surface.rht-surface[data-popper-placement] {
+    animation: none;
+  }
+}
+
+.rht-header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.rht-title {
+  font-size: 15px;
+}
+
+/* No title: the header leaves the flow and the close button sits alone at the
+   top of the right gutter, so the content starts right at the top. The surface
+   is absolutely positioned by Fluent, so it is already the containing block. */
+.rht-surface-untitled .rht-header {
+  position: absolute;
+  top: 10px;
+  right: var(--rht-gutter);
+  margin: 0;
+}
+
+/* The scrollbar starts below the close button instead of running under it. */
+.rht-surface-untitled .rht-scrollbar {
+  top: 20px;
+}
+
+/* 24px square. The negative margins line the "X" up with the margins and keep
+   the header's height: only the clickable area grows. The extra class beats
+   Fluent's runtime button sizes. */
+.rht-header .rht-close {
+  flex: 0 0 auto;
+  min-width: 24px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  margin: -4px calc(var(--rht-pad-x) - 9px - var(--rht-gutter)) -2px auto;
+}
+
+/* Touch: 32px, by the same rule (the glyph stays put, the target grows). */
+@media (pointer: coarse) {
+  .rht-header .rht-close {
+    min-width: 32px;
+    width: 32px;
+    height: 32px;
+    margin: -8px calc(var(--rht-pad-x) - 13px - var(--rht-gutter)) -6px auto;
+  }
+}
+
+.rht-scroll {
+  position: relative;
+  flex: 1 1 auto;
+  /* A flex item will not shrink past its content without this. */
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The native scrollbar is hidden; ScrollArea draws its own (see below). */
+.rht-content {
+  font-size: 14px;
+  line-height: 1.45;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.rht-content::-webkit-scrollbar {
+  display: none;
+}
+
+/* 6px wide, under the close button, in line with the "X". `right` counts from
+   the padding box, which ends --rht-gutter from the edge. */
+.rht-scrollbar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: calc(var(--rht-pad-x) - var(--rht-gutter));
+  width: 6px;
+  pointer-events: none;
+}
+
+.rht-scrollbar-thumb {
+  width: 100%;
+  border-radius: 3px;
+  background-color: rgba(127, 127, 127, 0.45);
+  pointer-events: auto;
+  touch-action: none;
+  transition: background-color 0.15s;
+}
+
+.rht-scrollbar-thumb:hover,
+.rht-scrollbar-thumb-active {
+  background-color: rgba(127, 127, 127, 0.75);
+}
+
+.rht-content > *:first-child {
+  margin-top: 0;
+}
+
+.rht-content > *:last-child {
+  margin-bottom: 0;
+}
+
+.rht-content h1,
+.rht-content h2,
+.rht-content h3,
+.rht-content h4,
+.rht-content h5,
+.rht-content h6 {
+  margin: 12px 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.rht-content h1 { font-size: 16px; }
+.rht-content h2 { font-size: 15px; }
+
+.rht-content p {
+  margin: 0 0 8px;
+}
+
+/* Running text is justified so every line ends on the same edge. Headings,
+   table cells and captions stay left-aligned. Hyphenation evens out the gaps
+   between words where the browser has a dictionary for the content's language. */
+.rht-content p,
+.rht-content li,
+.rht-content dd,
+.rht-content blockquote {
+  text-align: justify;
+  hyphens: auto;
+}
+
+.rht-content ul,
+.rht-content ol {
+  margin: 0 0 8px;
+  padding-inline-start: 20px;
+}
+
+.rht-content li {
+  margin-bottom: 2px;
+}
+
+.rht-content blockquote {
+  margin: 8px 0;
+  padding-inline-start: 10px;
+  border-inline-start: 3px solid currentColor;
+  opacity: 0.85;
+}
+
+.rht-content code,
+.rht-content pre {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12.5px;
+}
+
+.rht-content pre {
+  padding: 8px;
+  overflow-x: auto;
+  border-radius: 4px;
+  background-color: rgba(127, 127, 127, 0.12);
+}
+
+/* Images never overflow the popover and keep their aspect ratio. */
+.rht-content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 8px 0;
+  border-radius: 4px;
+}
+
+.rht-content figure {
+  margin: 8px 0;
+}
+
+.rht-content figcaption {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.rht-content table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 8px 0;
+}
+
+.rht-content th,
+.rht-content td {
+  border: 1px solid rgba(127, 127, 127, 0.4);
+  padding: 4px 6px;
+  text-align: start;
+}
+
+.rht-content hr {
+  border: none;
+  border-top: 1px solid rgba(127, 127, 127, 0.4);
+  margin: 10px 0;
+}
+
+.rht-footer {
+  flex: 0 0 auto;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(127, 127, 127, 0.25);
+}
+
+.rht-learn-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.rht-learn-more-icon {
+  flex: 0 0 auto;
+}
+
+/* Small screens: a little less padding. */
+@media (max-width: 480px) {
+  .rht-surface {
+    padding-block: 10px;
+  }
+}
